@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder: Follow CLAUDE.md conventions - Tailwind custom theme colors, aria attributes, mobile-first responsive'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q '\\.tsx$'; then echo 'Check: named export, arrow function, aria attributes, no hardcoded colors'; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
